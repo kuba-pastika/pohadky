@@ -1,0 +1,59 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Pohádka se zvuky</title>
+<style>
+body{margin:0;background:#fbf6ec;color:#2a2018;font:1.35rem/1.6 Georgia,serif;padding:1rem 1rem 9rem}
+h1{font-size:1.7rem}main,h1{max-width:34rem;margin-inline:auto}
+.w.done{color:#9a8d7c}.s{border-bottom:3px dotted #cd061e;cursor:pointer}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:.5rem;font:14px system-ui}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.25rem 0}
+button{font:16px system-ui;padding:.55rem .8rem;border-radius:.6rem;border:1px solid #bbb;background:#f4f4f4}
+#mic{background:#cd061e;color:#fff;border:0;font-weight:600}
+</style></head><body>
+<h1 id="t"></h1><main id="m"></main>
+<footer><div class="row"><button id="mic">Začít poslouchat</button><button id="reset">Od začátku</button></div>
+<div class="row" id="pad"></div><div id="st" class="row"></div></footer>
+<script>/*MATCH*/</script>
+<script>
+const S = /*STORY*/;
+const NAMES={pec:'Pec',kutaleni:'Kutálení',zajic:'Zajíc',pisnicka:'Písnička',vlk:'Vlk',medved:'Medvěd',liska:'Liška',ham:'Ham!',zvonec:'Zvonec'};
+let ac, words=[], spans=[], cues={}, fired=new Set(), pos=0, base=0, rec, on=false, muteUntil=0;
+const $=id=>document.getElementById(id);
+const st=x=>$('st').textContent=x;
+// zvuky se skládají přímo v telefonu, žádné cizí nahrávky
+function tone(f,d,at,type='sine',f2,vol=.3){const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,at,freq,vol=.5){const t=ac.currentTime+at,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(ac.destination);n.start(t)}
+const SFX={
+ pec:()=>{noise(1.4,0,700);for(let i=0;i<10;i++)noise(.03,Math.random()*1.3,4000,.4)},
+ kutaleni:()=>{for(let i=0;i<10;i++)tone(150+(i%2)*60,.1,i*.11,'triangle')},
+ zajic:()=>{for(let i=0;i<4;i++)tone(300,.12,i*.18,'sine',700)},
+ pisnicka:()=>[523,587,659,523,659,784].forEach((f,i)=>tone(f,.28,i*.24,'triangle')),
+ vlk:()=>{tone(280,1.6,0,'sawtooth',620,.15);tone(620,1,1.6,'sawtooth',300,.15)},
+ medved:()=>{for(let i=0;i<6;i++)tone(75+Math.random()*20,.3,i*.18,'sawtooth',60,.35)},
+ liska:()=>{for(let i=0;i<3;i++)tone(900,.15,i*.25,'square',500,.12)},
+ ham:()=>{noise(.12,0,1500,.9);tone(200,.25,.1,'square',70)},
+ zvonec:()=>{for(let i=0;i<3;i++){tone(1568,1,i*.45);tone(2349,.7,i*.45,'sine',0,.12)}}};
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}
+function play(k){audio();SFX[k]()}
+$('t').textContent=S.title;
+for(const p of S.paragraphs){const el=document.createElement('p');
+ for(const part of p.split(/(\{[^}]+\}[^\s{]*)/)){const m=part.match(/^\{(.+)\|(.+)\}(.*)$/);
+  for(const raw of (m?[m[1]+m[3]]:part.split(/\s+/))){if(!raw)continue;const sp=document.createElement('span');sp.className='w';sp.textContent=raw;el.append(sp,' ');
+   const n=Match.norm(raw);if(!n)continue;words.push(n);spans.push(sp);
+   if(m){cues[words.length-1]=m[2];sp.classList.add('s');sp.onclick=()=>play(m[2])}}}
+ $('m').append(el)}
+for(const k in NAMES){const b=document.createElement('button');b.textContent=NAMES[k];b.onclick=()=>play(k);$('pad').append(b)}
+function show(p){spans.forEach((s,i)=>s.classList.toggle('done',i<p));
+ for(const i in cues)if(+i<p&&!fired.has(i)){fired.add(i);if(p-i<=6)play(cues[i])}
+ if(p>pos)spans[p-1].scrollIntoView({block:'center',behavior:'smooth'});pos=Math.max(pos,p)}
+function start(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){st('Tento prohlížeč neumí rozpoznávat řeč. Na iPhonu ji otevři v Safari, nebo zvuky pouštěj tlačítky.');return false}
+ rec=new R();rec.lang='cs-CZ';rec.continuous=true;rec.interimResults=true;base=pos;
+ rec.onresult=e=>{let h='';for(let i=0;i<e.results.length;i++)h+=' '+e.results[i][0].transcript;show(Match.advance(words,base,Match.tokens(h)))};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){on=false;st('Mikrofon není povolený. Zkontroluj oprávnění a zapni Diktování v Nastavení.')}else if(e.error==='network')st('Rozpoznávání potřebuje internet.')};
+ rec.onend=()=>{if(on)setTimeout(()=>on&&start(),200);else $('mic').textContent='Začít poslouchat'};
+ try{rec.start()}catch(e){on=false;$('mic').textContent='Začít poslouchat';st('Poslech se zastavil, ťukni znovu na tlačítko.');return false}return true}
+async function lock(){try{await navigator.wakeLock.request('screen')}catch(e){}}
+$('mic').onclick=()=>{audio();if(on){on=false;rec.stop();$('mic').textContent='Začít poslouchat';st('');return}if(start()){on=true;lock();$('mic').textContent='Zastavit';st('Poslouchám…')}};
+document.onvisibilitychange=()=>{if(on&&!document.hidden)lock()};
+$('reset').onclick=()=>{fired.clear();pos=0;base=0;show(0);scrollTo(0,0);if(on)rec.stop()};
+</script></body></html>
