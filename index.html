@@ -78,7 +78,9 @@ const SFX={
  buch:()=>{noise(.5,0,300,1);tone(90,.5,0,'sine',40,.6)},
  zvonec:()=>{for(let i=0;i<3;i++){tone(1568,1,i*.45);tone(2349,.7,i*.45,'sine',0,.12)}}};
 function audio(){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}
-function play(k){audio();SFX[k]()}
+const buf={};
+function load(){for(const k of new Set(Object.values(cues)))if(!(k in buf)){buf[k]=null;fetch('sfx/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ac.decodeAudioData(a,b=>buf[k]=b)).catch(()=>delete buf[k])}}
+function play(k){audio();load();if(buf[k]){const n=ac.createBufferSource();n.buffer=buf[k];n.connect(ac.destination);n.start()}else if(SFX[k])SFX[k]()}
 $('t').textContent=S.title;
 for(const p of S.paragraphs){const el=document.createElement('p');
  for(const part of p.split(/(\{[^}]+\}[^\s{]*)/)){const m=part.match(/^\{(.+)\|(.+)\}(.*)$/);
@@ -88,6 +90,7 @@ for(const p of S.paragraphs){const el=document.createElement('p');
  $('m').append(el)}
 const used=new Set(Object.values(cues));for(const k in NAMES){if(!used.has(k))continue;const b=document.createElement('button');b.textContent=NAMES[k];b.onclick=()=>play(k);$('pad').append(b)}
 const pdf=document.createElement('a');pdf.id='pdf';pdf.href=S.id+'.pdf';pdf.textContent='Vytisknout pohádku (PDF)';$('m').append(pdf);
+const cr=document.createElement('small');cr.textContent='Zvuky vytvořeny pomocí elevenlabs.io';cr.style.cssText='display:block;text-align:center';$('m').append(cr);
 function show(p){spans.forEach((s,i)=>s.classList.toggle('done',i<p));
  for(const i in cues)if(+i<p&&!fired.has(i)){fired.add(i);if(p-i<=6)play(cues[i])}
  if(p>pos)spans[p-1].scrollIntoView({block:'center',behavior:'smooth'});pos=Math.max(pos,p)}
@@ -99,7 +102,8 @@ function start(){const R=window.SpeechRecognition||window.webkitSpeechRecognitio
  rec.onend=()=>{if(on)setTimeout(()=>on&&start(),200);else $('mic').textContent='Začít poslouchat'};
  try{rec.start()}catch(e){on=false;$('mic').textContent='Začít poslouchat';st('Poslech se zastavil, ťukni znovu na tlačítko.');return false}return true}
 async function lock(){try{await navigator.wakeLock.request('screen')}catch(e){}}
-$('mic').onclick=()=>{audio();if(on){on=false;rec.stop();$('mic').textContent='Začít poslouchat';st('');return}if(start()){on=true;lock();$('mic').textContent='Zastavit';st('Poslouchám…')}};
+$('mic').onclick=()=>{audio();load();if(on){on=false;rec.stop();$('mic').textContent='Začít poslouchat';st('');return}if(start()){on=true;lock();$('mic').textContent='Zastavit';st('Poslouchám…')}};
 document.onvisibilitychange=()=>{if(on&&!document.hidden)lock()};
+addEventListener('pointerdown',()=>{audio();load()},{once:true});
 $('reset').onclick=()=>{fired.clear();pos=0;base=0;show(0);scrollTo(0,0);if(on)rec.stop()};
 </script></body></html>
