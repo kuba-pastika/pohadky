@@ -1,9 +1,9 @@
 # mapa.svg z dat Natural Earth (volné dílo). Použití: python make_map.py ne_50m_admin_0_countries.geojson
 import json, sys, math
 from PIL import Image, ImageDraw
-L0, L1, B0, B1 = -11.0, 35.0, 35.0, 66.0
+L0, L1, B0, B1 = -11.0, 35.0, 35.0, 71.5
 W = 600; k = W / ((L1 - L0) * math.cos(math.radians(52))); H = round((B1 - B0) * k)
-NAMES = {'CZE':'Česko','AUT':'Rakousko','DEU':'Německo','POL':'Polsko','SVK':'Slovensko'}
+NAMES = {'CZE':'Česko','AUT':'Rakousko','DEU':'Německo','POL':'Polsko','SVK':'Slovensko','DNK':'Dánsko','NOR':'Norsko','SWE':'Švédsko','FIN':'Finsko'}
 def xy(lon, lat): return ((lon - L0) * math.cos(math.radians(52)) * k, (B1 - lat) * k)
 out, png = [], Image.new('RGB', (W, H), '#cfe4ee'); dr = ImageDraw.Draw(png)
 for f in json.load(open(sys.argv[1], encoding='utf-8'))['features']:
@@ -22,7 +22,7 @@ for f in json.load(open(sys.argv[1], encoding='utf-8'))['features']:
     if path:
         name = f' data-c="{NAMES[code]}"' if code in NAMES else ''
         out.append(f'<path{name} d="{path}"/>')
-labels = {'Česko':(15.4,49.8),'Rakousko':(14.3,47.5),'Německo':(10.2,51.0),'Polsko':(19.3,52.2),'Slovensko':(19.6,48.7)}
+labels = {'Česko':(15.4,49.8),'Rakousko':(14.3,47.5),'Německo':(10.2,51.0),'Polsko':(19.3,52.2),'Slovensko':(19.6,48.7),'Dánsko':(9.3,55.9),'Norsko':(8.8,61.2),'Švédsko':(15.6,62.8),'Finsko':(26.0,63.3)}
 for n,(a,b) in labels.items():
     x,y = xy(a,b); out.append(f'<text x="{x:.0f}" y="{y:.0f}" data-c="{n}">{n}</text>')
 open('mapa.svg','w',encoding='utf-8').write(f'<svg id="map" viewBox="0 0 {W} {H}" role="img" aria-label="Mapa Evropy">' + ''.join(out) + '</svg>')

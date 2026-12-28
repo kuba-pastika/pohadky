@@ -21,3 +21,23 @@ Královský hrad Wawel popisuje zápis pověsti už kolem roku 1200. Dnes nejpop
 ## Slovensko • Studna lásky na Trenčínském hradě
 
 Slovenský národní turistický portál řadí studnu s příběhem Omara a Fatimy k nejznámějším částem hradu. Ze staré místní pověsti pochází podmínka hradního pána, čtyři roky kopání a společný odchod. Fatimino vyšívání, zvonek, koníka a meruňku jsem přidala pro děti. [Slovakia Travel, Trenčiansky hrad](https://slovakia.travel/co-vidiet-a-robit/objavujeme-slovensko-z-domu/trenciansky-hrad)
+
+# Čtyři severské pohádky pro děti od tří do sedmi let
+
+Příběhy jsem převyprávěla vlastními slovy. U lidových pohádek uvádím zemi doložené varianty. Moderní vydání zmiňuji jen jako doklad tradice.
+
+## Dánsko • Princezna na hrášku
+
+Hans Christian Andersen (1805–1875) vydal pohádku Prindsessen paa Ærten roku 1835. Zmiňuje ji už [dopis z listopadu 1835 v archivu H. C. Andersena](https://andersen.sdu.dk/brevbase/brev.html?bid=918). Zachovala jsem bouřku, hrášek a postel plnou peřin. Přidala jsem hledání ztracených věcí a sázení hrášku.
+
+## Norsko • Tři kozlíci a troll pod mostem
+
+Norskou lidovou pohádku De tre bukkene Bruse a její první vydání z roku 1843 popisuje [Store norske leksikon](https://snl.no/De_tre_bukkene_Bruse). Děti mohou vyťukávat kroky tří kozlíků. V mém závěru troll pomáhá s opravou mostu.
+
+## Švédsko • Mistr krejčí a modrá šála
+
+Švédskou lidovou pohádku Mäster Skräddare připomíná [švédské nakladatelství Rabén & Sjögren](https://www.rabensjogrenagency.se/book/the-master-tailor/). Ze staré látky jsem převzala opakované návštěvy u krejčího a slibovaný kabát, který se zmenšuje až na nic. Přidala jsem žluté knoflíky a šálu ze zbytků.
+
+## Finsko • Myší nevěsta
+
+Finskou lidovou pohádku The Forest Bride obsahuje [sbírka Mighty Mikko z roku 1922](https://www.gutenberg.org/cache/epub/38112/pg38112-images.html). Ústní tradici připomíná také [Kirkus Reviews](https://www.kirkusreviews.com/book-reviews/linda-allen/the-mouse-bride/). Nechala jsem směr cesty podle padlého stromu, myšku, chleba a tkaní. V mé verzi kouzlo zlomí tři společné práce.
