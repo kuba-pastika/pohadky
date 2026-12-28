@@ -6,6 +6,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 S = json.load(open('pohadky.json', encoding='utf-8'))
 html = open('template.html', encoding='utf-8').read()
+html = html.replace('<!--MAP-->', open('mapa.svg', encoding='utf-8').read())
 html = html.replace('/*MATCH*/', open('match.js', encoding='utf-8').read()).replace('/*STORY*/', json.dumps(S, ensure_ascii=False))
 open('index.html', 'w', encoding='utf-8').write(html)
 d = '/usr/share/fonts/truetype/dejavu/'

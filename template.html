@@ -8,18 +8,28 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px sol
 .row{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.25rem 0}
 button{font:16px system-ui;padding:.55rem .8rem;border-radius:.6rem;border:1px solid #bbb;background:#f4f4f4}
 nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;font:15px system-ui}nav a{padding:.35rem .7rem;border-radius:.6rem;border:1px solid #bbb;color:inherit;text-decoration:none}nav a.on{background:#2a2018;color:#fff}
+#home{max-width:34rem;margin-inline:auto}#map{width:100%;height:auto;background:#cfe4ee;border:2px solid #6b5a45;border-radius:14px}
+#map path{fill:#efe6d2;stroke:#6b5a45;stroke-width:1.1;stroke-linejoin:round;filter:url(#rucne)}
+#map path[data-c]{fill:#f2b84b;cursor:pointer}#map path.sel{fill:#e2703a}
+#map text{font:italic 600 15px Georgia,serif;text-anchor:middle;fill:#2a2018;cursor:pointer;paint-order:stroke;stroke:#fbf6ec;stroke-width:3px}
+#list h2{font-size:1.2rem;margin:1.2rem 0 .3rem}#list a{display:block;color:inherit;padding:.3rem 0}
 #pdf{display:block;text-align:center;font:15px system-ui;margin-top:1.5rem}
 #mic{background:#cd061e;color:#fff;border:0;font-weight:600}
 </style></head><body>
-<nav id="nav"></nav><h1 id="t"></h1><main id="m"></main>
+<nav id="nav"></nav><h1 id="t"></h1>
+<section id="home" hidden>
+<!--MAP-->
+<svg width="0" height="0" style="position:absolute"><filter id="rucne"><feTurbulence baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+<div id="list"></div></section><main id="m"></main>
 <footer><div class="row"><button id="mic">Začít poslouchat</button><button id="reset">Od začátku</button></div>
 <div class="row" id="pad"></div><div id="st" class="row"></div></footer>
 <script>/*MATCH*/</script>
 <script>
 const ALL = /*STORY*/;
-const S = ALL.find(x=>x.id===location.hash.slice(1))||ALL[0];
+const found = ALL.find(x=>x.id===location.hash.slice(1));
+const S = found||ALL[0];
 window.onhashchange=()=>location.reload();
-for(const x of ALL){const a=document.createElement("a");a.href="#"+x.id;a.textContent=x.title;if(x===S)a.className="on";document.getElementById("nav").append(a)}
+if(found){const a=document.createElement("a");a.href="#";a.textContent="← Mapa";document.getElementById("nav").append(a)}
 const NAMES={pec:'Pec',kutaleni:'Kutálení',zajic:'Zajíc',pisnicka:'Písnička',vlk:'Vlk',medved:'Medvěd',liska:'Liška',ham:'Ham!',zvonec:'Zvonec',dvere:'Dveře',ptaci:'Ptáčci',kvitky:'Kytička',klepani:'Ťuk ťuk',chrapani:'Chrápání',nuzky:'Nůžky',cinknuti:'Hostina',tahani:'Táhnou',pes:'Pejsek',kocka:'Kočička',mys:'Myška',krup:'Křup!',buch:'Buch!'};
 let ac, words=[], spans=[], cues={}, fired=new Set(), pos=0, base=0, rec, on=false, muteUntil=0;
 const $=id=>document.getElementById(id);
@@ -77,6 +87,19 @@ function start(){const R=window.SpeechRecognition||window.webkitSpeechRecognitio
 async function lock(){try{await navigator.wakeLock.request('screen')}catch(e){}}
 $('mic').onclick=()=>{audio();load();if(on){on=false;rec.stop();$('mic').textContent='Začít poslouchat';st('');return}if(start()){on=true;lock();$('mic').textContent='Zastavit';st('Poslouchám…')}};
 document.onvisibilitychange=()=>{if(on&&!document.hidden)lock()};
+if(!found){
+ $('t').textContent='Kam za pohádkou?';$('m').hidden=true;document.querySelector('footer').hidden=true;$('home').hidden=false;
+ const link=x=>{const a=document.createElement('a');a.href='#'+x.id;a.textContent=x.title;return a};
+ const head=x=>{const h=document.createElement('h2');h.textContent=x;return h};
+ const pick=c=>{const L=ALL.filter(x=>x.country===c);if(L.length===1){location.hash=L[0].id;return}
+  document.querySelectorAll('#map path[data-c]').forEach(p=>p.classList.toggle('sel',p.dataset.c===c));
+  const box=$('pick');box.textContent='';box.append(head(c));
+  if(L.length)L.forEach(x=>box.append(link(x)));else box.append('Pohádku teprve chystáme.');box.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ document.querySelectorAll('#map [data-c]').forEach(p=>p.onclick=()=>pick(p.dataset.c));
+ const box=document.createElement('div');box.id='pick';$('list').append(box);
+ for(const c of [...new Set(ALL.map(x=>x.country).filter(Boolean))]){$('list').append(head(c));ALL.filter(x=>x.country===c).forEach(x=>$('list').append(link(x)))}
+ $('list').append(head('Naše první pohádky'));ALL.filter(x=>!x.country).forEach(x=>$('list').append(link(x)));
+}
 addEventListener('pointerdown',()=>{audio();load()},{once:true});
 $('reset').onclick=()=>{fired.clear();pos=0;base=0;show(0);scrollTo(0,0);if(on)rec.stop()};
 </script></body></html>
