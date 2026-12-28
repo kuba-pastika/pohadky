@@ -14,6 +14,7 @@ nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;font:15px syste
 #map text{font:italic 600 15px Georgia,serif;text-anchor:middle;fill:#2a2018;cursor:pointer;paint-order:stroke;stroke:#fbf6ec;stroke-width:3px}
 #list h2{font-size:1.2rem;margin:1.2rem 0 .3rem}#list a{display:block;color:inherit;padding:.3rem 0}
 #pdf{display:block;text-align:center;font:15px system-ui;margin-top:1.5rem}
+#pad{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}#pad button{flex:none}
 #mic{background:#cd061e;color:#fff;border:0;font-weight:600}
 </style></head><body>
 <nav id="nav"></nav><h1 id="t"></h1>
@@ -30,7 +31,7 @@ const found = ALL.find(x=>x.id===location.hash.slice(1));
 const S = found||ALL[0];
 window.onhashchange=()=>location.reload();
 if(found){const a=document.createElement("a");a.href="#";a.textContent="← Mapa";document.getElementById("nav").append(a)}
-const NAMES={pec:'Pec',kutaleni:'Kutálení',zajic:'Zajíc',pisnicka:'Písnička',vlk:'Vlk',medved:'Medvěd',liska:'Liška',ham:'Ham!',zvonec:'Zvonec',dvere:'Dveře',ptaci:'Ptáčci',kvitky:'Kytička',klepani:'Ťuk ťuk',chrapani:'Chrápání',nuzky:'Nůžky',cinknuti:'Hostina',tahani:'Táhnou',pes:'Pejsek',kocka:'Kočička',mys:'Myška',krup:'Křup!',buch:'Buch!'};
+const NAMES={pec:'Pec',kutaleni:'Kutálení',zajic:'Zajíc',pisnicka:'Písnička',vlk:'Vlk',medved:'Medvěd',liska:'Liška',ham:'Ham!',zvonec:'Zvonec',dvere:'Dveře',ptaci:'Ptáčci',kvitky:'Kytička',klepani:'Ťuk ťuk',chrapani:'Chrápání',nuzky:'Nůžky',cinknuti:'Hostina',tahani:'Táhnou',pes:'Pejsek',kocka:'Kočička',mys:'Myška',krup:'Křup!',buch:'Buch!',zaba:'Žába',kapky:'Kapky vody',syceni:'Syčení',kohout:'Kohout',potlesk:'Potlesk',drak:'Drak',papir:'Listování',vrzani:'Vrzání kolečka',piti:'Pití',splouch:'Šplouchnutí',kopyta:'Kopýtka',kun:'Koník',listi:'Šustění listí',bublani:'Bublání kaše',bricho:'Kručení v bříšku'};
 let ac, words=[], spans=[], cues={}, fired=new Set(), pos=0, base=0, rec, on=false, muteUntil=0;
 const $=id=>document.getElementById(id);
 const st=x=>$('st').textContent=x;

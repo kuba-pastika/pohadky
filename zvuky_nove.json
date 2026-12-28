@@ -1,0 +1,77 @@
+{
+  "zaba": {
+    "label": "Žába",
+    "prompt": "Two friendly small frog croaks. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "kapky": {
+    "label": "Kapky vody",
+    "prompt": "Three gentle water drops echo inside a stone well. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "syceni": {
+    "label": "Syčení",
+    "prompt": "Soft playful hiss of escaping steam. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "kohout": {
+    "label": "Kohout",
+    "prompt": "One cheerful rooster crow in a quiet yard. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "potlesk": {
+    "label": "Potlesk",
+    "prompt": "A small audience claps warmly. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "drak": {
+    "label": "Drak",
+    "prompt": "A friendly little dragon gives a low comical roar, soft and gentle. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "papir": {
+    "label": "Listování",
+    "prompt": "A small book rapidly flips through several paper pages. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "vrzani": {
+    "label": "Vrzání kolečka",
+    "prompt": "A wooden wheel squeaks twice as it rolls. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "piti": {
+    "label": "Pití",
+    "prompt": "Three funny cartoon gulps of water. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "splouch": {
+    "label": "Šplouchnutí",
+    "prompt": "A small cheerful splash of water. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "kopyta": {
+    "label": "Kopýtka",
+    "prompt": "Horse hooves trotting lightly on cobblestones. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "kun": {
+    "label": "Koník",
+    "prompt": "One gentle friendly horse neigh. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "listi": {
+    "label": "Šustění listí",
+    "prompt": "Leaves rustle gently in a light breeze. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "bublani": {
+    "label": "Bublání kaše",
+    "prompt": "Thick porridge bubbles softly in a small pot. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  },
+  "bricho": {
+    "label": "Kručení v bříšku",
+    "prompt": "Short funny gentle tummy rumble. Isolated sound effect for young children, no music or speech.",
+    "seconds": 2
+  }
+}

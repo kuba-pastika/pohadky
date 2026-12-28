@@ -35,3 +35,5 @@ gen('kocka', 'Cat meowing once, sweet', 1.5)
 gen('mys', 'Tiny mouse squeaking', 1.5)
 gen('krup', 'Big root suddenly pulled out of soil with a loud crack', 1.5)
 gen('buch', 'Several people falling down on soft ground, comic thud', 1.5)
+for _k, _v in json.load(open('zvuky_nove.json', encoding='utf-8')).items():
+    gen(_k, _v['prompt'], float(_v['seconds']))
