@@ -7,17 +7,17 @@ h1{font-size:1.7rem}main,h1{max-width:34rem;margin-inline:auto}
 footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:.5rem;font:14px system-ui}
 .row{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.25rem 0}
 button{font:16px system-ui;padding:.55rem .8rem;border-radius:.6rem;border:1px solid #bbb;background:#f4f4f4}
-nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;font:15px system-ui}nav a{padding:.35rem .7rem;border-radius:.6rem;border:1px solid #bbb;color:inherit;text-decoration:none}nav a.on{background:#2a2018;color:#fff}
+nav{max-width:34rem;margin-inline:auto;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-start;font:15px system-ui}nav a{padding:.35rem .7rem;border-radius:.6rem;border:1px solid #bbb;color:inherit;text-decoration:none}nav a.on{background:#2a2018;color:#fff}
 #home{max-width:34rem;margin-inline:auto}#map{width:100%;height:auto;background:#cfe4ee;border:2px solid #6b5a45;border-radius:14px}
 #map path{fill:#efe6d2;stroke:#6b5a45;stroke-width:1.1;stroke-linejoin:round;filter:url(#rucne)}
 #map path[data-c]{fill:#f2b84b;cursor:pointer}#map path.sel{fill:#e2703a}
 #map text{font:italic 600 15px Georgia,serif;text-anchor:middle;fill:#2a2018;cursor:pointer;paint-order:stroke;stroke:#fbf6ec;stroke-width:3px}
 #list h2{font-size:1.2rem;margin:1.2rem 0 .3rem}#list a{display:block;color:inherit;padding:.3rem 0}
-#pdf{display:block;text-align:center;font:15px system-ui;margin-top:1.5rem}
+#pdf{margin-left:auto}#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:#cd061e;transition:width .4s;z-index:2}
 #pad{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}#pad button{flex:none}
 #mic{background:#cd061e;color:#fff;border:0;font-weight:600}
 </style></head><body>
-<nav id="nav"></nav><h1 id="t"></h1>
+<div id="bar"></div><nav id="nav"></nav><h1 id="t"></h1>
 <section id="home" hidden>
 <!--MAP-->
 <svg width="0" height="0" style="position:absolute"><filter id="rucne"><feTurbulence baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
@@ -73,9 +73,12 @@ for(const p of S.paragraphs){const el=document.createElement('p');
    if(m){cues[words.length-1]=m[2];sp.classList.add('s');sp.onclick=()=>play(m[2])}}}
  $('m').append(el)}
 const used=new Set(Object.values(cues));for(const k in NAMES){if(!used.has(k))continue;const b=document.createElement('button');b.textContent=NAMES[k];b.onclick=()=>play(k);$('pad').append(b)}
-const pdf=document.createElement('a');pdf.id='pdf';pdf.href=S.id+'.pdf';pdf.textContent='Vytisknout pohádku (PDF)';$('m').append(pdf);
+const pdf=document.createElement('a');pdf.id='pdf';pdf.href=S.id+'.pdf';pdf.textContent='Tisk PDF';if(found)$('nav').append(pdf);
 const cr=document.createElement('small');cr.textContent='Zvuky vytvořeny pomocí elevenlabs.io';cr.style.cssText='display:block;text-align:center';$('m').append(cr);
-function show(p){spans.forEach((s,i)=>s.classList.toggle('done',i<p));
+const bar=x=>$('bar').style.width=(100*Math.min(1,Math.max(0,x)))+'%';
+// při poslechu ukazuje přečtené místo, jinak polohu na stránce
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(found&&!on&&h>0)bar(scrollY/h)},{passive:true});
+function show(p){if(on||p)bar(p/words.length);else bar(0);spans.forEach((s,i)=>s.classList.toggle('done',i<p));
  for(const i in cues)if(+i<p&&!fired.has(i)){fired.add(i);if(p-i<=6)play(cues[i])}
  if(p>pos)spans[p-1].scrollIntoView({block:'center',behavior:'smooth'});pos=Math.max(pos,p)}
 function start(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
